@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POLVERE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <div id="login-screen" class="boot-screen">
+
+    <div class="gdialog login-window">
+      <div class="titlebar"><span class="title-text">Login</span></div>
+
+      <div class="window-content dialog-body">
+
+        <div class="login-head">
+          <span class="ico login-avatar" data-icon="avatar"></span>
+          <div>
+            <h1>POLVERE</h1>
+            <p>Can you remember your password?</p>
+          </div>
+        </div>
+
+        <form id="login-form">
+          <div class="lfield">
+            <label for="username">Username:</label>
+            <input id="username" class="linput" type="text" value="user" autocomplete="off" required>
+          </div>
+
+          <div class="lfield">
+            <label for="password">Password:</label>
+            <input id="password" class="linput" type="password" autocomplete="off" placeholder="Password" required>
+          </div>
+
+          <p id="login-error" class="login-msg" role="status"></p>
+
+          <div class="login-buttons">
+            <button type="submit" class="gbutton default">Log In</button>
+            <button type="button" id="forgot-password" class="glink">Neither can I.</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <div id="recovery-overlay" class="recovery-overlay is-hidden" aria-hidden="true">
+      <div class="gdialog">
+        <div class="titlebar"><span class="title-text">Password Recovery.</span></div>
+        <div class="window-content dialog-body">
+          <div class="dialog-main">
+            <span class="ico dialog-icon" data-icon="dialog-info"></span>
+            <p class="dialog-text">No password recovery information is available for this account. You may continue without entering a password.</p>
+          </div>
+          <div class="dialog-buttons">
+            <button type="button" id="back-to-login" class="gbutton">Back</button>
+            <button type="button" id="bypass-login" class="gbutton default">Continue anyway</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="welcome-screen" class="boot-screen is-hidden">
+    <div class="gdialog">
+      <div class="titlebar"><span class="title-text">You're back!</span></div>
+      <div class="window-content dialog-body">
+        <div class="dialog-main">
+          <span class="ico dialog-icon" data-icon="dialog-info"></span>
+          <p class="dialog-text">I have been waiting years for you to log back in.</p>
+        </div>
+        <div class="dialog-buttons">
+          <button type="button" id="continue-to-desktop" class="gbutton default">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="top-panel">
+    <div class="panel-btn" id="menu-apps">
+      <span class="ico" data-icon="foot"></span>
+      <span>Applications</span>
+    </div>
+    <div id="panel-right">
+      <span class="ico" data-icon="speaker"></span>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+ 
+<div id="desktop">
+  <div class="icon" data-open="archive">
+    <span class="ico" data-icon="folder"></span>
+    <span class="icon-label">User</span>
+  </div>
+</div>
+  </div>
+
+  <div id="bottom-panel">
+    <div id="show-desktop" title="Show Desktop">
+      <span class="ico" data-icon="showdesktop"></span>
+    </div>
+    <div id="tasks"></div>
+    <div id="workspaces">
+      <div class="ws active"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div>
+    </div>
+    <div id="trash-btn" title="Wastebasket">
+      <span class="ico" data-icon="trash"></span>
+    </div>
+  </div>
+  <script src="js/icons.js"></script>
+  <script src="js/windows.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/copy.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/inbox.js"></script>
+  <script src="js/livechat.js"></script>
+  <script src="js/director.js"></script>
+  <script src="js/menus.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/viewers.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

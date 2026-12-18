@@ -1,0 +1,71 @@
+const COPY = {
+  resumed: [
+    "SESSION RESUMED.",
+    "Previous session was not terminated correctly.",
+    "Some records may be incomplete."
+  ],
+  messageTitle: "Message",
+  photosIntro: "I kept these pictures for you. Maybe they will help you remember something, but I'm not sure.\nStart with the first one. I hope you can make sense of them.",
+  afterPhotos: "That is all I could save of them. But if you go back and look more carefully, there might be something.",
+  imageRestored: ["IMAGE PREVIEW RESTORED.", "Original timestamp unavailable."],
+  faceRestored: ["IMAGE PREVIEW RESTORED.", "Face detected."],
+  reconnected: ["RECORDS RECONNECTED.", "Visual references found: 02."],
+  incomplete: "Some records may be incomplete.",
+  goBack: "are you sure you want to go back there? I don't think it's a good idea.",
+  memoryTyped: [{ t: "my memory has faded, I can't recall any of these faces..." }],
+  flowerTitle: "untitled.txt",
+flowerTyped: [
+    { t: "luca, " },
+    { w: 1100 },
+    { e: "last" },
+    { w: 700 },
+    { t: "as you held my hand. " },
+    { w: 700 },
+    { t: "we walked across..." },
+    { w: 900 },
+    { e: "last" },
+    { w: 600 },
+    { t: "I don't remember what I wanted to say." }
+  ],
+  whereTitle: "marta",
+  whereDidYouGo: [{ t: "emma, where did you go?" }],
+  recoveryInterrupted: ["RECOVERY INTERRUPTED.", "Original recording not found.", "Last known location:", "WASTEBASKET"],
+   restorePanel: ["FILE: untitled.mpg", "TYPE: VIDEO", "FROM: marta", "STATUS: DELETED", "", "Restore this file?"],
+  restored: ["ORIGINAL RECORD RESTORED.", "Playback available."],
+  inboxError: "Restricted access. You do not have permission to open this message.",
+  inboxTop: [
+    { from: "marta", subject: "are you there?? please answer me", date: "30 Sep 2005" },
+    { from: "sara", subject: "emma we are all worried, just tell us you're ok", date: "29 Sep 2005" },
+    { from: "luca", subject: "nobody has heard from you since saturday", date: "29 Sep 2005" },
+    { from: "dario", subject: "did you get the file? also call your mum", date: "28 Sep 2005" },
+    { from: "marta", subject: "i keep calling. your phone is off", date: "28 Sep 2005" },
+    { from: "newsletter", subject: "Your weekly digest is ready", date: "28 Sep 2005" },
+    { from: "sara", subject: "are you still coming on friday?", date: "27 Sep 2005" },
+    { from: "luca", subject: "emma?", date: "27 Sep 2005" },
+    { from: "mum", subject: "please phone me when you can", date: "26 Sep 2005" },
+    { from: "marta", subject: "ok. i'll wait.", date: "26 Sep 2005" },
+    { from: "no-reply", subject: "Mail delivery failed: returning message to sender", date: "26 Sep 2005" },
+    { from: "dario", subject: "re: photos from saturday", date: "25 Sep 2005" }
+  ],
+  liveChat: {
+    title: "marta",
+    me: "emma",
+    them: "marta",
+    online: "marta is online",
+    typing: "marta is typing...",
+    steps: [
+      { marta: "emma", typing: 1400 },
+      { marta: "everyone is waiting for you", typing: 1800 },
+      { reply: 14000 },
+      { marta: "where are you?", typing: 2200 },
+      { reply: 12000 },
+      { lock: true },
+      { pause: 1500 },
+      { marta: "can you please respond?", typing: 1500 },
+      { marta: "I can see you're online", typing: 900 },
+      { marta: "are you still there?", typing: 2000 },
+      { marta: "???", typing: 800 },
+      { pause: 3000 }
+    ]
+  }
+};
