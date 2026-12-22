@@ -13,27 +13,28 @@ const COPY = {
   incomplete: "Some records may be incomplete.",
   goBack: "are you sure you want to go back there? I don't think it's a good idea.",
   memoryTyped: [{ t: "my memory has faded, I can't recall any of these faces..." }],
+  zoomTyped: [{ t: "where was I?" }],
   flowerTitle: "untitled.txt",
-flowerTyped: [
+  flowerTyped: [
     { t: "luca, " },
-    { w: 1100 },
-    { e: "last" },
-    { w: 700 },
-    { t: "as you held my hand. " },
-    { w: 700 },
-    { t: "we walked across..." },
-    { w: 900 },
-    { e: "last" },
     { w: 600 },
+    { e: "last" },
+    { w: 350 },
+    { t: "as you held my hand. " },
+    { w: 350 },
+    { t: "we walked across..." },
+    { w: 500 },
+    { e: "last" },
+    { w: 300 },
     { t: "I don't remember what I wanted to say." }
   ],
-  whereTitle: "marta",
-  whereDidYouGo: [{ t: "emma, where did you go?" }],
   recoveryInterrupted: ["RECOVERY INTERRUPTED.", "Original recording not found.", "Last known location:", "WASTEBASKET"],
-   restorePanel: ["FILE: untitled.mpg", "TYPE: VIDEO", "FROM: marta", "STATUS: DELETED", "", "Restore this file?"],
+  restorePanel: ["FILE: untitled.mpg", "TYPE: VIDEO", "FROM: marta", "STATUS: DELETED", "", "Restore this file?"],
   restored: ["ORIGINAL RECORD RESTORED.", "Playback available."],
+  finalLine: "some absences never disappear from the internet",
   inboxError: "Restricted access. You do not have permission to open this message.",
   inboxTop: [
+    { from: "luca", subject: "photos", date: "30 Sep 2005", attach: 2, open: true },
     { from: "marta", subject: "are you there?? please answer me", date: "30 Sep 2005" },
     { from: "sara", subject: "emma we are all worried, just tell us you're ok", date: "29 Sep 2005" },
     { from: "luca", subject: "nobody has heard from you since saturday", date: "29 Sep 2005" },
@@ -47,6 +48,17 @@ flowerTyped: [
     { from: "no-reply", subject: "Mail delivery failed: returning message to sender", date: "26 Sep 2005" },
     { from: "dario", subject: "re: photos from saturday", date: "25 Sep 2005" }
   ],
+  mail: {
+    from: "luca",
+    to: "emma",
+    date: "30 Sep 2005",
+    subject: "photos",
+    attachments: [
+      { name: "eye.jpg", src: "assets/images/photos/eye.jpg" },
+      { name: "face.jpg", src: "assets/images/photos/face.jpg" }
+    ],
+    body: "you were right, these are the only ones I could find. I hope they help you remember something. I don't know what else to say."
+  },
   liveChat: {
     title: "marta",
     me: "emma",
@@ -54,18 +66,18 @@ flowerTyped: [
     online: "marta is online",
     typing: "marta is typing...",
     steps: [
-      { marta: "emma", typing: 1400 },
-      { marta: "everyone is waiting for you", typing: 1800 },
-      { reply: 14000 },
-      { marta: "where are you?", typing: 2200 },
-      { reply: 12000 },
+      { marta: "emma", typing: 900, after: 350 },
+      { marta: "everyone is waiting for you", typing: 1200, after: 350 },
+      { reply: 9000 },
+      { marta: "where are you?", typing: 1200, after: 350 },
+      { reply: 7000 },
       { lock: true },
-      { pause: 1500 },
-      { marta: "can you please respond?", typing: 1500 },
-      { marta: "I can see you're online", typing: 900 },
-      { marta: "are you still there?", typing: 2000 },
-      { marta: "???", typing: 800 },
-      { pause: 3000 }
+      { pause: 800 },
+      { marta: "can you please respond?", typing: 900, after: 350 },
+      { marta: "I can see you're online", typing: 700, after: 350 },
+      { marta: "are you still there?", typing: 900, after: 350 },
+      { marta: "???", typing: 500, after: 350 },
+      { pause: 1500 }
     ]
   }
 };

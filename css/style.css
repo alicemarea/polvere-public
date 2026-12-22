@@ -2018,3 +2018,200 @@ body.desktop-active #bottom-panel {
 .chat-system { margin-bottom: 6px; font-style: italic; color: #888; }
 .chat-input.locked { cursor: not-allowed; }
 .window.fragment .video-screen { background: #000; }
+.whiteout {
+  position: fixed;
+  inset: 0;
+  z-index: 250000;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+.whiteout.on { opacity: 1; }
+.whiteout.instant { transition: none; }
+.ending-text {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  font: 17px/1.6 "DejaVu Sans Mono", Consolas, monospace;
+  color: #000;
+}
+.ending-text.typing::after, .mail-body.typing::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #000;
+  animation: caret 1s steps(1) infinite;
+}
+
+.inbox-split { display: flex; flex: 1; min-height: 0; }
+.inbox-folders {
+  width: 150px;
+  flex: none;
+  padding: 6px 0;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.fold { padding: 3px 12px; cursor: default; }
+.fold.selected { background: var(--select); color: #fff; font-weight: bold; }
+.inbox-list { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.inbox-row.featured {
+  background: #fff1c9;
+  box-shadow: inset 3px 0 0 var(--select);
+  animation: featured-pulse 2s ease infinite;
+}
+.inbox-row.featured.selected { background: var(--select); animation: none; }
+@keyframes featured-pulse { 50% { background: #ffe3a1; } }
+
+.window.mailview .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: auto;
+}
+.mail-head {
+  padding: 10px 14px;
+  line-height: 1.6;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+.mail-attach { display: flex; gap: 12px; padding: 12px 14px 0; }
+.attach { width: 220px; cursor: default; }
+.attach img { display: block; width: 100%; border: 1px solid #888; }
+.attach span { display: block; margin-top: 4px; font-size: 11px; text-align: center; }
+.mail-body { min-height: 60px; padding: 18px 14px; font-size: 14px; user-select: text; }
+.whiteout {
+  position: fixed;
+  inset: 0;
+  z-index: 250000;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+.whiteout.on { opacity: 1; }
+.whiteout.instant { transition: none; }
+.ending-text {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  font: 17px/1.6 "DejaVu Sans Mono", Consolas, monospace;
+  color: #000;
+}
+.ending-text.typing::after, .mail-body.typing::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #000;
+  animation: caret 1s steps(1) infinite;
+}
+
+.inbox-split { display: flex; flex: 1; min-height: 0; }
+.inbox-folders {
+  width: 150px;
+  flex: none;
+  padding: 6px 0;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.fold { padding: 3px 12px; cursor: default; }
+.fold.selected { background: var(--select); color: #fff; font-weight: bold; }
+.inbox-list { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.inbox-row.featured {
+  background: #fff1c9;
+  box-shadow: inset 3px 0 0 var(--select);
+  animation: featured-pulse 2s ease infinite;
+}
+.inbox-row.featured.selected { background: var(--select); animation: none; }
+@keyframes featured-pulse { 50% { background: #ffe3a1; } }
+
+.window.mailview .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: auto;
+}
+.mail-head {
+  padding: 10px 14px;
+  line-height: 1.6;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+.mail-attach { display: flex; gap: 12px; padding: 12px 14px 0; }
+.attach { width: 220px; cursor: default; }
+.attach img { display: block; width: 100%; border: 1px solid #888; }
+.attach span { display: block; margin-top: 4px; font-size: 11px; text-align: center; }
+.mail-body { min-height: 60px; padding: 18px 14px; font-size: 14px; user-select: text; }
+.attach.missing { padding: 30px 8px; border: 1px dashed #888; background: #e5e3de; }
+.whiteout {
+  position: fixed;
+  inset: 0;
+  z-index: 250000;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+.whiteout.on { opacity: 1; }
+.whiteout.instant { transition: none; }
+.ending-text {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  font: 17px/1.6 "DejaVu Sans Mono", Consolas, monospace;
+  color: #000;
+}
+.ending-text.typing::after, .mail-body.typing::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #000;
+  animation: caret 1s steps(1) infinite;
+}
+
+.inbox-split { display: flex; flex: 1; min-height: 0; }
+.inbox-folders {
+  width: 150px;
+  flex: none;
+  padding: 6px 0;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.fold { padding: 3px 12px; cursor: default; }
+.fold.selected { background: var(--select); color: #fff; font-weight: bold; }
+.inbox-list { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.inbox-row.featured {
+  background: #fff1c9;
+  box-shadow: inset 3px 0 0 var(--select);
+  animation: featured-pulse 2s ease infinite;
+}
+.inbox-row.featured.selected { background: var(--select); animation: none; }
+@keyframes featured-pulse { 50% { background: #ffe3a1; } }
+
+.window.mailview .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: auto;
+}
+.mail-head {
+  padding: 10px 14px;
+  line-height: 1.6;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+.mail-attach { display: flex; gap: 12px; padding: 12px 14px 0; }
+.attach { width: 220px; cursor: default; }
+.attach img { display: block; width: 100%; border: 1px solid #888; }
+.attach span { display: block; margin-top: 4px; font-size: 11px; text-align: center; }
+.mail-body { min-height: 60px; padding: 18px 14px; font-size: 14px; user-select: text; }
+.attach.missing { padding: 30px 8px; border: 1px dashed #888; background: #e5e3de; }

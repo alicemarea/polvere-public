@@ -1,4 +1,4 @@
-const STORY_KEY = "polvere-story-v8";
+const STORY_KEY = "polvere-story-v9";
 const ROOT_ORDER = ["Documents", "Photographs", "Videos", "????", "backup.zip"];
 const CUT_STYLE = "black";
 const CUT_MS = CUT_STYLE === "flash" ? 140 : 500;
@@ -9,13 +9,14 @@ const PHOTO_ROLES = {
   second: "marta's birthday.png"
 };
 const STORY_PHOTOS = PHOTO_ROLES;
-const LATER_PHOTOS = [
+const NEVER_PHOTOS = [
+  "summer.jpg",
+  "unkwown.png",
   "isthereaway.png",
   "toneverforget.png",
   "justsothatitneverhappensagain.png",
   "asyoufade.png"
 ];
-const NEVER_PHOTOS = ["summer.jpg", "unkwown.png"];
 
 const GATED = {
   "Photographs": "masked",
@@ -24,7 +25,6 @@ const GATED = {
   "backup.zip": "masked"
 };
 GATED["Photographs/" + PHOTO_ROLES.second] = "masked";
-LATER_PHOTOS.forEach(n => { GATED["Photographs/" + n] = "hidden"; });
 NEVER_PHOTOS.forEach(n => { GATED["Photographs/" + n] = "hidden"; });
 if (FS.children["untitled folder"]) GATED["untitled folder"] = "hidden";
 if (FS.children["Messages"]) GATED["Messages"] = "hidden";
@@ -57,6 +57,7 @@ function keyOf(path, name) {
 
 function visibility(path, name) {
   const key = keyOf(path, name);
+  if (key === "Photographs" && story.flags.photosDone) return "hidden";
   if (story.revealed.includes(key)) return "visible";
   return GATED[key] || "visible";
 }
@@ -206,6 +207,12 @@ function closeFolderWindows() {
   });
 }
 
+function closeDocumentsWindow() {
+  if (typeof openFolders === "undefined") return;
+  const docs = openFolders["Documents"];
+  if (docs && document.body.contains(docs) && docs.closeWindow) docs.closeWindow();
+}
+
 function desktopReady() {
   setTimeout(() => showNotice(COPY.resumed, { duration: 7000 }), 1200);
 }
@@ -218,10 +225,14 @@ function folderOpened(path) {
     saveStory();
   }
 
-  if (here === "Photographs" && !story.flags.introShown) {
-    story.flags.introShown = true;
-    saveStory();
-    setTimeout(() => showMessage(COPY.photosIntro), 800);
+  if (here === "Photographs") {
+    closeDocumentsWindow();
+
+    if (!story.flags.introShown) {
+      story.flags.introShown = true;
+      saveStory();
+      setTimeout(() => showMessage(COPY.photosIntro), 800);
+    }
   }
 }
 
@@ -258,6 +269,19 @@ function beforeOpen(path, name, node) {
   return node;
 }
 
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".v-zoom-in");
+  if (!button || story.flags.zoomed) return;
+
+  const win = button.closest(".window");
+  const titleEl = win && win.querySelector(".title-text");
+  if (titleEl && titleEl.textContent === PHOTO_ROLES.first) {
+    story.flags.zoomed = true;
+    saveStory();
+    setTimeout(() => sayTyped(COPY.zoomTyped), 700);
+  }
+});
+
 document.addEventListener("polvere:windowclosed", (e) => {
   const { title, extraClass } = e.detail;
 
@@ -277,10 +301,10 @@ document.addEventListener("polvere:windowclosed", (e) => {
   if (title === PHOTO_ROLES.second && story.flags.photo2Seen && !story.flags.photosDone) {
     story.flags.photosDone = true;
     saveStory();
+    if (typeof refreshFolder === "function") refreshFolder([]);
     setTimeout(() => {
       showMessage(COPY.afterPhotos, () => {
         closeFolderWindows();
-        setTimeout(() => openFolder(["Documents"]), 600);
       });
     }, 700);
   }

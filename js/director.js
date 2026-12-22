@@ -1,25 +1,73 @@
-const REVEALS = {
-  flower: ["isthereaway.png", "toneverforget.png"],
-  luca: ["justsothatitneverhappensagain.png"],
-  reveal: ["asyoufade.png"]
-};
+function resolveImage(baseName) {
+  const list = [];
+  ["assets/images/photos/", "assets/images/"].forEach(dir => {
+    ["jpg", "png", "jpeg", "JPG", "PNG"].forEach(ext => list.push(dir + baseName + "." + ext));
+  });
 
-function revealAfter(id) {
-  (REVEALS[id] || []).forEach(name => revealEntry(["Photographs"], name));
+  return new Promise(resolve => {
+    let i = 0;
+    function next() {
+      if (i >= list.length) {
+        console.warn("POLVERE: image not found: " + baseName);
+        resolve(list[0]);
+        return;
+      }
+      const img = new Image();
+      const src = list[i++];
+      img.onload = () => resolve(src);
+      img.onerror = next;
+      img.src = src;
+    }
+    next();
+  });
 }
 
-function vanishUser() {
-  story.flags.vanished = true;
-  saveStory();
+function turnUserIntoHome() {
+  const old = document.querySelector('.icon[data-open="archive"]');
+  if (!old) return document.getElementById("home-icon");
+
   closeFolderWindows();
 
-  const user = document.querySelector('.icon[data-open="archive"]');
-  if (user) {
-    user.classList.add("vanishing");
-    setTimeout(() => { user.style.display = "none"; }, 2300);
-  }
+  story.flags.homePos = { left: old.offsetLeft + "px", top: old.offsetTop + "px" };
 
-  setTimeout(() => addLetterIcon(false), 2600);
+  const home = old.cloneNode(true);
+  home.id = "home-icon";
+  home.removeAttribute("data-open");
+  home.classList.remove("selected", "vanishing");
+  const label = home.querySelector(".icon-label");
+  if (label) label.textContent = "home";
+  old.replaceWith(home);
+
+  story.flags.homeSwap = true;
+  saveStory();
+  return home;
+}
+
+function waitForApproach(el, ms) {
+  return new Promise(resolve => {
+    let finished = false;
+    let armed = null;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(armed);
+      document.removeEventListener("mousemove", check);
+      el.removeEventListener("dblclick", finish);
+      resolve();
+    }
+
+    function check(e) {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) < 130) finish();
+    }
+
+    armed = setTimeout(() => document.addEventListener("mousemove", check), 600);
+    el.addEventListener("dblclick", finish);
+    setTimeout(finish, ms);
+  });
 }
 
 const SCORE = [
@@ -27,59 +75,66 @@ const SCORE = [
     id: "frag1",
     needs: "letterRead",
     gap: [1.5, 2.2],
+    max: 120000,
     run: async () => {
       await sceneFragment(0);
       closeFolderWindows();
       story.flags.tint = true;
       saveStory();
       addTint(false);
-      showNotice(COPY.reconnected, { duration: 4000 });
+      showNotice(COPY.reconnected, { duration: 2500 });
     }
   },
   {
     id: "flower",
     needs: "done_frag1",
-    gap: [2, 3],
-    cursor: true,
-    run: async () => {
-      await scenePhotoMessage({
-        src: PHOTO_DIR + "flower.jpg",
-        title: "IMG_0431.JPG",
-        typed: COPY.flowerTyped,
-        messageTitle: COPY.flowerTitle,
-        closeAfter: 3500
-      });
-      revealAfter("flower");
-    }
+    gap: [0.3, 0.6],
+    overNotice: true,
+    max: 90000,
+    run: async () => scenePhotoMessage({
+      src: await resolveImage("flower"),
+      title: "IMG_0431.JPG",
+      typed: COPY.flowerTyped,
+      messageTitle: COPY.flowerTitle,
+      closeAfter: 2200
+    })
   },
   {
     id: "luca",
     needs: "done_flower",
-    gap: [4, 5],
+    gap: [0.5, 0.8],
+    overNotice: true,
+    max: 40000,
     run: async () => {
-      await sceneImagePopup({
-        src: PHOTO_DIR + "justsothat.jpg",
+      turnUserIntoHome();
+      return sceneImagePopup({
+        src: await resolveImage("justsothat"),
         title: "justsothatitneverhappensagain.png",
-        duration: 7000
+        duration: 4500
       });
-      revealAfter("luca");
     }
   },
   {
     id: "house",
     needs: "done_luca",
-    gap: [4, 5],
-    hover: true,
+    gap: [0.3, 0.6],
     run: async () => {
+      const home = document.getElementById("home-icon") || turnUserIntoHome();
+
+      if (home) await waitForApproach(home, 15000);
       await new Promise(resolve => say(COPY.goBack, undefined, resolve));
-      vanishUser();
-      await wait(2800);
+
+      story.flags.vanished = true;
+      saveStory();
+      if (home) vanishIcon(home);
+      await wait(1800);
+      addLetterIcon(false);
     }
   },
   {
     id: "wallpaper",
     needs: "done_house",
-    gap: [2, 2.5],
+    gap: [1, 1.5],
     run: () => {
       changeWallpaper();
       return wait(2500);
@@ -88,27 +143,26 @@ const SCORE = [
   {
     id: "chat",
     needs: "done_wallpaper",
-    gap: [12, 14],
+    gap: [2, 3],
+    max: 90000,
     run: () => sceneChat()
   },
   {
     id: "reveal",
     needs: "done_chat",
-    gap: [3, 4],
-    run: async () => {
-      await sceneImagePopup({
-        src: PHOTO_DIR + "asyoufade.jpg",
-        title: "asyoufade.png",
-        duration: 9000,
-        notice: COPY.faceRestored
-      });
-      revealAfter("reveal");
-    }
+    gap: [1.5, 2],
+    max: 40000,
+    run: async () => sceneImagePopup({
+      src: await resolveImage("inthedistance"),
+      title: "marta's birthday.png",
+      duration: 9000,
+      notice: COPY.faceRestored
+    })
   },
   {
     id: "inbox",
     needs: "done_reveal",
-    gap: [3, 4],
+    gap: [1.5, 2],
     run: async () => {
       await sceneInbox();
       vanishIcon(document.getElementById("letter-icon"));
@@ -118,7 +172,8 @@ const SCORE = [
   {
     id: "recovery",
     needs: "done_inbox",
-    gap: [4, 5],
+    gap: [3, 4],
+    max: 120000,
     run: () => (FINALE_NEEDS_RESTORE ? sceneRecovery() : wait(100))
   },
   {
@@ -133,27 +188,18 @@ let activeBeat = false;
 let lastEnd = Date.now();
 let lastInput = Date.now();
 let lastMove = 0;
-let lastUserHover = 0;
-
-const userIcon = document.querySelector('.icon[data-open="archive"]');
 
 ["mousedown", "keydown"].forEach(type => {
   document.addEventListener(type, () => { lastInput = Date.now(); });
 });
 document.addEventListener("mousemove", () => { lastMove = Date.now(); });
-if (userIcon) {
-  userIcon.addEventListener("mouseenter", () => { lastUserHover = Date.now(); });
-}
 
-function userNear() {
-  if (!userIcon || userIcon.style.display === "none") return false;
-  return userIcon.matches(":hover") || Date.now() - lastUserHover < 1500;
-}
+const BLOCKERS = ".dialog-layer, .notice, .window.popup, .window.fragment, .window.livechat";
 
-function calm() {
-  if (document.querySelector(".dialog-layer, .notice")) return false;
-  if (document.querySelector(".window.popup, .window.fragment, .window.livechat")) return false;
-  return Date.now() - lastInput > 1200;
+function calm(ignoreNotice) {
+  const blockers = ignoreNotice ? BLOCKERS.replace(".notice, ", "") : BLOCKERS;
+  if (document.querySelector(blockers)) return false;
+  return Date.now() - lastInput > (ignoreNotice ? 400 : 1000);
 }
 
 function needsMet(beat) {
@@ -161,9 +207,30 @@ function needsMet(beat) {
   return beat.fallback ? (Date.now() - lastEnd) / 1000 > beat.fallback : false;
 }
 
+function runBeat(beat) {
+  let timedOut = false;
+  const work = Promise.resolve().then(() => beat.run());
+  if (!beat.max) return work;
+
+  const limit = wait(beat.max).then(() => { timedOut = true; });
+  return Promise.race([work, limit]).then(() => {
+    if (!timedOut) return;
+    console.warn("POLVERE: scene '" + beat.id + "' took too long, forcing it to close.");
+    document.querySelectorAll(".window.livechat, .window.popup, .window.fragment").forEach(w => {
+      if (w.closeWindow) w.closeWindow();
+      else w.remove();
+    });
+  });
+}
+
 function tick() {
   if (activeBeat) return;
   if (!document.body.classList.contains("desktop-active")) return;
+
+  if (story.flags.finaleDone && !document.getElementById("whiteout")) {
+    showEnding(true);
+    return;
+  }
 
   const beat = SCORE.find(b => !story.flags["done_" + b.id]);
   if (!beat) return;
@@ -180,17 +247,15 @@ function tick() {
 
   const waited = Date.now() - Math.max(beat.since, lastEnd);
   if (waited < beat.wait) return;
-  if (!calm()) return;
+  if (!calm(beat.overNotice)) return;
   if (beat.cursor && Date.now() - lastMove > 600 && waited < beat.wait + 25000) return;
-  if (beat.hover && !userNear() && waited < beat.wait + 25000) return;
 
   activeBeat = true;
   story.flags["done_" + beat.id] = true;
   saveStory();
 
-  Promise.resolve()
-    .then(() => beat.run())
-    .catch(() => {})
+  runBeat(beat)
+    .catch(err => console.error("POLVERE: error in scene '" + beat.id + "':", err))
     .then(() => {
       activeBeat = false;
       lastEnd = Date.now();
@@ -207,16 +272,24 @@ const Director = {
     const beat = SCORE.find(b => b.id === id);
     if (beat) beat.run();
   },
+  why() {
+    const beat = SCORE.find(b => !story.flags["done_" + b.id]);
+    console.log({
+      next: beat ? beat.id : null,
+      needs: beat ? beat.needs : null,
+      needsMet: beat ? needsMet(beat) : null,
+      sceneRunning: activeBeat,
+      calm: calm(),
+      blocking: Array.from(document.querySelectorAll(BLOCKERS)).map(e => e.className)
+    });
+  },
   jump(id) {
     const at = SCORE.findIndex(b => b.id === id);
     if (at < 0) return;
+    const idx = name => SCORE.findIndex(b => b.id === name);
 
     SCORE.slice(0, at).forEach(b => {
       story.flags["done_" + b.id] = true;
-      (REVEALS[b.id] || []).forEach(name => {
-        const key = "Photographs/" + name;
-        if (!story.revealed.includes(key)) story.revealed.push(key);
-      });
     });
 
     Object.assign(story.flags, {
@@ -225,11 +298,13 @@ const Director = {
       photo1Closed: true,
       photo2Seen: true,
       photosDone: true,
+      zoomed: true,
       letterRead: true
     });
-    if (at > SCORE.findIndex(b => b.id === "frag1")) story.flags.tint = true;
-    if (at > SCORE.findIndex(b => b.id === "house")) story.flags.vanished = true;
-    if (at > SCORE.findIndex(b => b.id === "wallpaper")) story.flags.wp2 = true;
+    if (at > idx("frag1")) story.flags.tint = true;
+    if (at > idx("luca")) story.flags.homeSwap = true;
+    if (at > idx("house")) story.flags.vanished = true;
+    if (at > idx("wallpaper")) story.flags.wp2 = true;
 
     ["Photographs", "Photographs/" + PHOTO_ROLES.second].forEach(k => {
       if (!story.revealed.includes(k)) story.revealed.push(k);
@@ -241,6 +316,9 @@ const Director = {
 };
 
 if (story.flags.wp2) wallpaperLayer("wp-2", WALLPAPER_2, 0, true);
-if (story.flags.finaleDone) wallpaperLayer("wp-final", WALLPAPER_FINAL, 0, true);
-if (story.flags.vanished && userIcon) userIcon.style.display = "none";
+if (story.flags.homeSwap && !story.flags.vanished) turnUserIntoHome();
+if (story.flags.vanished) {
+  const gone = document.querySelector('#home-icon, .icon[data-open="archive"]');
+  if (gone) gone.style.display = "none";
+}
 if (story.flags.done_house && !story.flags.done_inbox) addLetterIcon(true);
